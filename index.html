@@ -1,12 +1,95 @@
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f3d2b">
 <title>Pringombo</title>
-<style>body{margin:0;font-family:system-ui,sans-serif;background:#f7f4ec;color:#1d1d1b}header{background:#2f5d3a;color:#fff;padding:20px}h1{margin:0;font-size:1.4rem}main{max-width:560px;margin:0 auto;padding:16px}a.k{display:block;background:#fff;border-radius:12px;padding:16px;margin:10px 0;color:#1d1d1b;text-decoration:none;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}a.k span{display:block;font-weight:400;font-size:.9rem;color:#555}footer{text-align:center;font-size:.8rem;color:#666;padding:20px}</style>
-</head><body>
-<header><h1>Padukuhan Pringombo</h1><div>Natah, Nglipar, Gunungkidul</div></header>
+<meta name="description" content="Informasi jalur Puncak Sumilir dan peringatan cuaca untuk Padukuhan Pringombo, Natah, Nglipar, Gunungkidul.">
+<style>
+:root{--batu:#eceee8;--hutan:#1f3d2b;--daun:#3e7a4f;--jalur:#e3a72f;--hujan:#2f6e8f;--tinta:#17201a;--abu:#5b655d;
+  --serif:"Noto Serif","Source Serif Pro",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--batu);color:var(--tinta);font:16px/1.55 var(--sans)}
+a{color:inherit}
+.hero{position:relative;background:var(--hutan);color:#f3f5ef;padding:56px 22px 46px;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;max-width:620px;margin:0 auto}
+.hero h1{font:600 clamp(2.6rem,11vw,4.2rem)/1 var(--serif);letter-spacing:-.02em;margin:0 0 14px}
+.hero p{margin:0;max-width:30ch;color:#c9d6cb;font-size:1.05rem}
+main{max-width:620px;margin:0 auto;padding:8px 18px 28px}
+.tuju{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;text-decoration:none;
+  padding:22px 4px;border-bottom:1px solid #d3d8cf}
+.tuju:last-of-type{border-bottom:0}
+.tuju svg{width:72px;height:72px}
+.tuju h2{font:600 1.3rem/1.2 var(--serif);margin:0 0 4px}
+.tuju p{margin:0 0 10px;color:var(--abu);font-size:.95rem;max-width:42ch}
+.tuju .aksi{display:inline-block;font-weight:600;font-size:.95rem;padding:9px 16px;border-radius:999px;color:#fff;background:var(--daun)}
+.tuju.cuaca .aksi{background:var(--hujan)}
+.tuju:focus-visible{outline:3px solid var(--jalur);outline-offset:4px;border-radius:8px}
+.darurat{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:16px 18px;border-radius:14px;background:#fff;border-left:6px solid #b3261e}
+.darurat b{display:block;font-size:.95rem}
+.darurat span{color:var(--abu);font-size:.85rem}
+.darurat a{font:700 1.6rem/1 var(--sans);color:#b3261e;text-decoration:none;padding:8px 14px;border:2px solid #b3261e;border-radius:12px}
+footer{max-width:620px;margin:0 auto;padding:0 22px 30px;color:var(--abu);font-size:.8rem}
+@media (min-width:640px){.hero{padding:80px 22px 64px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="none" stroke="#3e7a4f" stroke-width="1.2" opacity=".55">
+      <path d="M-20 230 C60 200 110 210 170 175 S290 120 420 150"/>
+      <path d="M-20 205 C70 175 120 180 180 148 S300 92 420 122"/>
+      <path d="M-20 180 C80 150 130 152 190 122 S305 66 420 96"/>
+      <path d="M40 160 C110 130 150 128 200 100 S300 48 360 60 S420 70 430 72"/>
+      <path d="M120 132 C160 112 190 104 220 84 S290 40 330 44"/>
+      <path d="M190 104 C215 90 240 74 265 62 S305 46 318 50"/>
+      <path d="M245 80 C262 70 280 62 296 60 C304 60 302 68 290 74 C276 81 260 84 245 80Z"/>
+    </g>
+    <path d="M262 238 C266 216 272 202 276 188 L280 172 C294 162 304 150 316 130 C326 112 334 92 346 72" fill="none" stroke="#e3a72f" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 7" opacity=".9"/>
+    <circle cx="346" cy="72" r="5" fill="#e3a72f"/>
+  </svg>
+  <div class="in">
+    <h1>Pringombo</h1>
+    <p>Padukuhan di perbukitan Natah, Nglipar, Gunungkidul.</p>
+  </div>
+</header>
+
 <main>
-<a class="k" href="peta/#jalan">🥾 Peta Jalur Puncak Sumilir<span>Jalur, keselamatan, dan kontak darurat</span></a>
-<a class="k" href="gabung/">🌧️ Info Cuaca &amp; Longsor<span>Cara gabung grup peringatan cuaca</span></a>
+  <a class="tuju" href="peta/#jalan">
+    <svg viewBox="0 0 72 72" aria-hidden="true">
+      <rect width="72" height="72" rx="18" fill="#dfe6dc"/>
+      <path d="M14 58 L22 46 L22 40 L34 36 L44 26 L58 18" fill="none" stroke="#1f3d2b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14 58 L22 46" stroke="#e3a72f" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="58" cy="18" r="5" fill="#e3a72f"/>
+    </svg>
+    <div>
+      <h2>Jalur Puncak Sumilir</h2>
+      <p>Sekitar 330 m dan 10–15 menit naik. Peta jalur, aturan, dan kontak darurat. Bisa dibuka tanpa sinyal setelah dimuat sekali.</p>
+      <span class="aksi">Buka peta</span>
+    </div>
+  </a>
+
+  <a class="tuju cuaca" href="gabung/">
+    <svg viewBox="0 0 72 72" aria-hidden="true">
+      <rect width="72" height="72" rx="18" fill="#dbe7ec"/>
+      <path d="M20 36 C14 36 12 26 20 25 C21 17 33 15 37 22 C42 18 52 21 51 29 C57 30 57 36 51 36 Z" fill="#2f6e8f"/>
+      <path d="M24 44 L21 52 M34 44 L31 56 M44 44 L41 52" stroke="#2f6e8f" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h2>Peringatan cuaca &amp; longsor</h2>
+      <p>Gabung grup Telegram untuk prakiraan cuaca setiap pagi dan peringatan saat hujan lebat.</p>
+      <span class="aksi">Cara gabung</span>
+    </div>
+  </a>
+
+  <div class="darurat">
+    <div><b>Keadaan darurat</b><span>Nomor darurat nasional, gratis</span></div>
+    <a href="tel:112">112</a>
+  </div>
 </main>
-<footer>KKN-PPM UGM 2026 bersama warga Pringombo</footer>
-</body></html>
+
+<footer>Dibuat oleh KKN-PPM UGM 2026 bersama warga Pringombo.</footer>
+</body>
+</html>

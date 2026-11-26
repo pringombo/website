@@ -8,7 +8,7 @@ window.PETA_CONFIG = {
   // Status peta: "draf" = belum disepakati warga (muncul spanduk peringatan)
   //              "disepakati" = sudah disepakati (spanduk hilang)
   status: "disepakati",
-  tanggalDiperbarui: "[TANGGAL, contoh: 21 November 2026]",
+  tanggalDiperbarui: "26 November 2026",
 
   // Titik tengah peta [lintang, bujur]. Isi dari share location di Pringombo.
   // Selama masih null, peta menampilkan seluruh data atau wilayah Gunungkidul.

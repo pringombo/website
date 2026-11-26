@@ -30,7 +30,7 @@
     } else {
       var a = document.createElement("a");
       a.href = "tel:" + String(k.nomor).replace(/[^0-9+]/g, "");
-      a.textContent = "📞 " + k.nomor; li.appendChild(a);
+      a.textContent = k.nomor; li.appendChild(a);
     }
     kontakUl.appendChild(li);
   });
@@ -50,19 +50,19 @@
   var btnLayer = document.getElementById("btnLayer");
   btnLayer.onclick = function () {
     pakaiSatelit = !pakaiSatelit;
-    if (pakaiSatelit) { map.removeLayer(osm); satelit.addTo(map); btnLayer.textContent = "🗺️ Peta"; }
-    else { map.removeLayer(satelit); osm.addTo(map); btnLayer.textContent = "🛰️ Satelit"; }
+    if (pakaiSatelit) { map.removeLayer(osm); satelit.addTo(map); btnLayer.textContent = "Peta"; }
+    else { map.removeLayer(satelit); osm.addTo(map); btnLayer.textContent = "Satelit"; }
   };
 
   // Gaya per jenis fitur
-  var WARNA = { jalan: "#2f5d3a", motor: "#1f6fd1" };
+  var WARNA = { jalan: "#d4860b", motor: "#1f6fd1" };
   function gayaGaris(tab, p) {
     var draf = p.status === "draf";
     if (p.jenis === "larangan") {
       var w = /lembah/i.test(p.nama || "") ? "#7b3fe4" : /pejalan|makam/i.test(p.nama || "") ? "#ef8c00" : "#c62828";
       return { color: w, weight: 2, fillColor: w, fillOpacity: 0.25, dashArray: draf ? "6 6" : null };
     }
-    return { color: WARNA[tab], weight: 5, opacity: 0.9, dashArray: draf ? "10 8" : null };
+    return { color: WARNA[tab], weight: 6, opacity: 0.95, dashArray: draf ? "10 8" : null };
   }
   var IKON = { rawan: "!", titik: "", papan: "QR", mulai: "▶" };
   function ikon(p, i) {
@@ -116,7 +116,7 @@
   }
 
   var LEGENDA = {
-    jalan: [["#2f5d3a", "Jalur jalan kaki"], ["#333", "Percabangan"], ["#ef6c00", "Titik rawan"], ["#2f5d3a", "Papan QR"]],
+    jalan: [["#d4860b", "Jalur jalan kaki"], ["#b3261e", "Titik awal"], ["#1f3d2b", "Percabangan"]],
     motor: [["#1f6fd1", "Jalan tanah (kandidat)"], ["rgba(198,40,40,.45)", "Permukiman"], ["rgba(239,140,0,.5)", "Jalan setapak / makam"], ["rgba(123,63,228,.45)", "Lembah sungai (perkiraan)"], ["#ef6c00", "Tikungan tajam"]]
   };
   function tampilLegenda(tab) {
@@ -138,7 +138,7 @@
     else map.setView([-7.98, 110.6], 10); // seluruh Gunungkidul (sementara)
   }
   var motorAktif = C.tampilMotor !== false;
-  if (!motorAktif) document.querySelector('.tabs button[data-tab="motor"]').hidden = true;
+  if (!motorAktif) document.querySelector(".tabs").hidden = true;
   function pilihTab(tab) {
     if (!LEGENDA[tab] || (tab === "motor" && !motorAktif)) tab = "jalan";
     tabAktif = tab;

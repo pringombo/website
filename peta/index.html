@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2f5d3a">
+<meta name="theme-color" content="#1f3d2b">
 <title>Peta Jalur Pringombo</title>
 <meta name="description" content="Peta jalur jalan kaki dan motor trail di Padukuhan Pringombo, Natah, Nglipar, Gunungkidul.">
 <link rel="stylesheet" href="lib/leaflet.css">
@@ -12,8 +12,8 @@
 </head>
 <body>
 <header class="top">
-  <h1>Peta Jalur Pringombo</h1>
-  <p class="sub">Padukuhan Pringombo, Natah, Nglipar, Gunungkidul</p>
+  <a class="balik" href="../">‹ Pringombo</a>
+  <h1>Peta jalur</h1>
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="jalan" aria-selected="true">🥾 Jalan Kaki</button>
     <button role="tab" data-tab="motor" aria-selected="false">🏍️ Motor Trail</button>
@@ -29,12 +29,12 @@
   <section class="mapwrap">
     <div id="map" aria-label="Peta"></div>
     <div class="mapbtns">
-      <button id="btnLayer" type="button">🛰️ Satelit</button>
-      <button id="btnLokasi" type="button">📍 Lokasi saya</button>
+      <button id="btnLayer" type="button">Satelit</button>
+      <button id="btnLokasi" type="button">Lokasi saya</button>
     </div>
     <p id="kosong" class="note" hidden>Jalur belum digambar. Peta akan terisi setelah data dari lapangan masuk.</p>
     <ul id="legenda" class="legend"></ul>
-    <p id="unduh" class="note" hidden><a href="#" download>⬇️ Unduh gambar peta (untuk dipakai tanpa sinyal)</a></p>
+    <p id="unduh" class="note" hidden><a href="#" download>Simpan gambar peta untuk dipakai tanpa sinyal</a></p>
   </section>
 
   <!-- ============ TAB JALAN KAKI ============ -->
@@ -48,7 +48,7 @@
       <div><dt>Fasilitas</dt><dd data-cfg="jalan.fasilitas"></dd></div>
     </dl>
 
-    <details open><summary>🎒 Yang perlu dibawa</summary>
+    <details open><summary>Yang perlu dibawa</summary>
       <ul>
         <li>Air minum yang cukup</li>
         <li>Alas kaki yang tidak licin</li>
@@ -59,7 +59,7 @@
       </ul>
     </details>
 
-    <details open><summary>⛑️ Keselamatan</summary>
+    <details open><summary>Keselamatan</summary>
       <ul>
         <li>Cek cuaca sebelum berangkat. <a href="../gabung/">Gabung info cuaca Pringombo</a></li>
         <li>Jangan naik saat hujan lebat atau ada petir. Jalan bisa licin dan rawan longsor.</li>
@@ -69,7 +69,7 @@
       </ul>
     </details>
 
-    <details open><summary>🤝 Etika</summary>
+    <details open><summary>Etika</summary>
       <ul>
         <li>Tetap di jalan setapak. Jangan menginjak tanaman.</li>
         <li>Bawa pulang sampahmu.</li>
@@ -79,7 +79,7 @@
       </ul>
     </details>
 
-    <details><summary>📋 Aturan setempat</summary>
+    <details><summary>Aturan setempat</summary>
       <ul data-cfg-list="jalan.aturanLokal"></ul>
     </details>
   </section>
@@ -92,7 +92,7 @@
       <div><dt>Jalan tanah kandidat</dt><dd id="jarakMotor">–</dd></div>
     </dl>
 
-    <details open><summary>🚫 Dilarang</summary>
+    <details open><summary>Dilarang</summary>
       <ul>
         <li>Masuk ke kebun kopi dan lahan pertanian warga</li>
         <li>Lewat lereng yang rawan longsor</li>
@@ -101,7 +101,7 @@
       </ul>
     </details>
 
-    <details open><summary>⛑️ Keselamatan</summary>
+    <details open><summary>Keselamatan</summary>
       <ul>
         <li>Pakai helm dan pelindung badan.</li>
         <li>Hindari jalur setelah hujan deras. Tanah bisa labil dan licin. <a href="../gabung/">Info cuaca</a></li>
@@ -110,14 +110,14 @@
       </ul>
     </details>
 
-    <details open><summary>📋 Aturan yang disepakati</summary>
+    <details open><summary>Aturan yang disepakati</summary>
       <ul data-cfg-list="motor.aturanLokal"></ul>
       <p><b>Lapor kerusakan:</b> <span data-cfg="motor.laporKerusakan"></span></p>
     </details>
   </section>
 
   <section class="panel kontak">
-    <h2>📞 Kontak darurat</h2>
+    <h2>Kontak darurat</h2>
     <ul id="kontak"></ul>
   </section>
 </main>

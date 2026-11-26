@@ -1,0 +1,9 @@
+{
+  "name": "Peta Jalur Pringombo",
+  "short_name": "Peta Pringombo",
+  "start_url": "./#jalan",
+  "display": "standalone",
+  "background_color": "#f7f4ec",
+  "theme_color": "#2f5d3a",
+  "lang": "id"
+}

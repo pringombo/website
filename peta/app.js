@@ -62,16 +62,18 @@
       var w = /lembah/i.test(p.nama || "") ? "#7b3fe4" : /pejalan|makam/i.test(p.nama || "") ? "#ef8c00" : "#c62828";
       return { color: w, weight: 2, fillColor: w, fillOpacity: 0.25, dashArray: draf ? "6 6" : null };
     }
+    if (p.jenis === "tanjakan") return { color: WARNA.motor, weight: 6, opacity: 0.95, lineCap: "round" };
+    if (tab === "motor" && p.jenis === "jalur") return { color: "#7fa8e0", weight: 5, opacity: 0.95, dashArray: draf ? "10 8" : null };
     return { color: WARNA[tab], weight: 6, opacity: 0.95, dashArray: draf ? "10 8" : null };
   }
-  var IKON = { rawan: "!", titik: "", papan: "QR", mulai: "▶" };
+  var IKON = { rawan: "!", titik: "", papan: "QR", mulai: "▶", main: "" };
   function ikon(p, i) {
     var j = IKON.hasOwnProperty(p.jenis) ? p.jenis : "titik";
-    var label = j === "titik" ? (p.no || i) : IKON[j];
-    var size = j === "titik" ? 22 : 26;
+    var label = (j === "titik" || j === "main") ? (p.no || i) : IKON[j];
+    var size = j === "titik" ? 22 : j === "main" ? 24 : 26;
     return L.divIcon({ className: "", html: '<div class="mk ' + j + '">' + label + "</div>", iconSize: [size, size], iconAnchor: [size / 2, size / 2] });
   }
-  var NAMA_JENIS = { jalur: "Jalur", larangan: "Zona dilarang", rawan: "Titik rawan", titik: "Percabangan / penanda", papan: "Papan QR", mulai: "Titik awal" };
+  var NAMA_JENIS = { jalur: "Jalur", larangan: "Zona dilarang", rawan: "Titik rawan", titik: "Percabangan / penanda", papan: "Papan QR", mulai: "Titik awal", tanjakan: "Tanjakan (hill climb)", main: "Titik main hill climb" };
   function popup(p) {
     var d = document.createElement("div");
     var h = document.createElement("b"); h.textContent = p.nama || NAMA_JENIS[p.jenis] || "Titik"; d.appendChild(h);
@@ -101,29 +103,43 @@
     return total / 1000;
   }
 
+  // Panah arah di ujung garis tanjakan / jalur motor
+  function panah(c) {
+    var a = c[c.length - 2], b = c[c.length - 1];
+    var dy = b[1] - a[1], dx = (b[0] - a[0]) * Math.cos(b[1] * Math.PI / 180);
+    var sudut = 90 - Math.atan2(dy, dx) * 180 / Math.PI; // 0 = utara, searah jarum jam
+    return L.marker([b[1], b[0]], { interactive: false, keyboard: false, icon: L.divIcon({
+      className: "", iconSize: [20, 20], iconAnchor: [10, 10],
+      html: '<div class="panah" style="transform:rotate(' + sudut.toFixed(0) + 'deg)"></div>' }) });
+  }
+
   var lapisan = {}, data = {};
   function buatLapisan(tab, fc) {
-    var i = 0;
-    return L.geoJSON(fc, {
+    var i = 0, panahGrup = [];
+    var g = L.geoJSON(fc, {
       style: function (f) { return gayaGaris(tab, f.properties || {}); },
       pointToLayer: function (f, ll) { i++; return L.marker(ll, { icon: ikon(f.properties || {}, i) }); },
       onEachFeature: function (f, l) {
         var p = f.properties || {};
         if (p.status === "draf") adaDraf = true;
         l.bindPopup(popup(p));
+        if (tab === "motor" && f.geometry && f.geometry.type === "LineString" && (p.jenis === "tanjakan" || p.jenis === "jalur"))
+          panahGrup.push(panah(f.geometry.coordinates));
       }
     });
+    panahGrup.forEach(function (m) { g.addLayer(m); });
+    return g;
   }
 
   var LEGENDA = {
     jalan: [["#d4860b", "Jalur jalan kaki"], ["#b3261e", "Titik awal"], ["#1f3d2b", "Percabangan"]],
-    motor: [["#1f6fd1", "Jalan tanah (kandidat)"], ["rgba(198,40,40,.45)", "Permukiman"], ["rgba(239,140,0,.5)", "Jalan setapak / makam"], ["rgba(123,63,228,.45)", "Lembah sungai (perkiraan)"], ["#ef6c00", "Tikungan tajam"]]
+    motor: [["mk:1", "Titik main hill climb (posisi perkiraan)"]]
   };
   function tampilLegenda(tab) {
     var ul = document.getElementById("legenda"); ul.innerHTML = "";
     LEGENDA[tab].forEach(function (r) {
       var li = document.createElement("li");
-      li.innerHTML = '<span class="sw" style="background:' + r[0] + '"></span>';
+      li.innerHTML = r[0].indexOf("mk:") === 0 ? '<span class="mkl">' + r[0].slice(3) + '</span>' : '<span class="sw" style="background:' + r[0] + '"></span>';
       li.appendChild(document.createTextNode(r[1])); ul.appendChild(li);
     });
     if (adaDraf) { var li = document.createElement("li"); li.textContent = "Garis putus-putus = draf"; ul.appendChild(li); }
@@ -133,7 +149,7 @@
   function pusatkan() {
     var l = lapisan[tabAktif], b = l && l.getLayers().length ? l.getBounds() : null;
     document.getElementById("kosong").hidden = !!b;
-    if (b && b.isValid()) map.fitBounds(b, { padding: [20, 20], maxZoom: 17 });
+    if (b && b.isValid()) map.fitBounds(b, { padding: [36, 36], maxZoom: 17 });
     else if (C.pusat) map.setView(C.pusat, C.zoom || 15);
     else map.setView([-7.98, 110.6], 10); // seluruh Gunungkidul (sementara)
   }
@@ -171,7 +187,10 @@
     function tulisJarak(id, km) { document.getElementById(id).textContent = km > 0 ? "± " + km.toFixed(1) + " km" : "–"; }
     if (C.jalan && C.jalan.jarak) isiTeks(document.getElementById("jarakJalan"), C.jalan.jarak);
     else tulisJarak("jarakJalan", panjangKm(data.jalan));
-    if (data.motor) tulisJarak("jarakMotor", panjangKm(data.motor));
+    if (data.motor) {
+      var n = (data.motor.features || []).filter(function (f) { return (f.properties || {}).jenis === "main"; }).length;
+      document.getElementById("jumlahTanjakan").textContent = n ? n + " titik" : "–";
+    }
     document.getElementById("draf").hidden = !adaDraf;
     pilihTab(location.hash.replace("#", "") || "jalan");
   });

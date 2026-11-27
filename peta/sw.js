@@ -1,5 +1,5 @@
 // Penyimpanan offline. Naikkan nomor VERSI setiap kali file aplikasi diubah.
-var VERSI = "peta-v5";
+var VERSI = "peta-v6";
 var TILE = "peta-tiles";
 var MAKS_TILE = 600;
 var INTI = [

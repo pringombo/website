@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#1f3d2b">
 <title>Pringombo</title>
-<meta name="description" content="Informasi jalur Puncak Sumilir dan peringatan cuaca untuk Padukuhan Pringombo, Natah, Nglipar, Gunungkidul.">
+<meta name="description" content="Informasi jalur Puncak Sumilir, motor trail, dan peringatan cuaca untuk Padukuhan Pringombo, Natah, Nglipar, Gunungkidul.">
 <style>
 :root{--batu:#eceee8;--hutan:#1f3d2b;--daun:#3e7a4f;--jalur:#e3a72f;--hujan:#2f6e8f;--tinta:#17201a;--abu:#5b655d;
   --serif:"Noto Serif","Source Serif Pro",Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -26,6 +26,7 @@ main{max-width:620px;margin:0 auto;padding:8px 18px 28px}
 .tuju p{margin:0 0 10px;color:var(--abu);font-size:.95rem;max-width:42ch}
 .tuju .aksi{display:inline-block;font-weight:600;font-size:.95rem;padding:9px 16px;border-radius:999px;color:#fff;background:var(--daun)}
 .tuju.cuaca .aksi{background:var(--hujan)}
+.tuju.motor .aksi{background:#1f6fd1}
 .tuju:focus-visible{outline:3px solid var(--jalur);outline-offset:4px;border-radius:8px}
 .darurat{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding:16px 18px;border-radius:14px;background:#fff;border-left:6px solid #b3261e}
 .darurat b{display:block;font-size:.95rem}
@@ -67,6 +68,21 @@ footer{max-width:620px;margin:0 auto;padding:0 22px 30px;color:var(--abu);font-s
     <div>
       <h2>Jalur Puncak Sumilir</h2>
       <p>Sekitar 330 m dan 10–15 menit naik. Peta jalur, aturan, dan kontak darurat. Bisa dibuka tanpa sinyal setelah dimuat sekali.</p>
+      <span class="aksi">Buka peta</span>
+    </div>
+  </a>
+
+  <a class="tuju motor" href="peta/#motor">
+    <svg viewBox="0 0 72 72" aria-hidden="true">
+      <rect width="72" height="72" rx="18" fill="#dde5f1"/>
+      <path d="M12 56 C24 54 30 50 36 42 S48 24 56 18" fill="none" stroke="#1f6fd1" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M50 14 L60 15 L57 25" fill="none" stroke="#1f6fd1" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="56" r="6" fill="#1f6fd1"/>
+      <text x="14" y="59.5" text-anchor="middle" font-size="9" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">1</text>
+    </svg>
+    <div>
+      <h2>Motor trail</h2>
+      <p>Tempat main hill climb komunitas trail, aturan main, dan keselamatan. Hanya dipakai saat musim kemarau.</p>
       <span class="aksi">Buka peta</span>
     </div>
   </a>

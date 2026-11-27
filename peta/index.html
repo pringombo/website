@@ -15,8 +15,8 @@
   <a class="balik" href="../">‹ Pringombo</a>
   <h1>Peta jalur</h1>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-tab="jalan" aria-selected="true">🥾 Jalan Kaki</button>
-    <button role="tab" data-tab="motor" aria-selected="false">🏍️ Motor Trail</button>
+    <button role="tab" data-tab="jalan" aria-selected="true">Jalan kaki</button>
+    <button role="tab" data-tab="motor" aria-selected="false">Motor trail</button>
   </nav>
 </header>
 
@@ -86,33 +86,40 @@
 
   <!-- ============ TAB MOTOR TRAIL ============ -->
   <section class="panel" data-panel="motor" hidden>
-    <h2>Jalur Motor Trail</h2>
-    <p>Lihat peta: <b>garis biru</b> jalan tanah yang mungkin bisa dilewati, <b>area berwarna</b> sebaiknya dihindari, <b>tanda oranye</b> titik rawan. Ketuk tanda di peta untuk keterangan.</p>
+    <h2>Motor trail</h2>
+    <p>Tempat main hill climb yang biasa dipakai komunitas trail di Pringombo. Ketuk nomor di peta untuk keterangan.</p>
     <dl class="facts">
-      <div><dt>Jalan tanah kandidat</dt><dd id="jarakMotor">–</dd></div>
+      <div><dt>Waktu main</dt><dd>Hanya saat musim kemarau</dd></div>
+      <div><dt>Titik main</dt><dd id="jumlahTanjakan">–</dd></div>
+      <div><dt>Posisi di peta</dt><dd>Perkiraan, bukan rekaman GPS</dd></div>
+      <div><dt>Sumber</dt><dd>Ketua komunitas <span data-cfg="motor.komunitas"></span></dd></div>
     </dl>
+
+    <details open><summary>Aturan dari komunitas</summary>
+      <ul data-cfg-list="motor.aturanLokal"></ul>
+    </details>
 
     <details open><summary>Dilarang</summary>
       <ul>
-        <li>Masuk ke kebun kopi dan lahan pertanian warga</li>
-        <li>Lewat lereng yang rawan longsor</li>
-        <li>Ngebut di jalan permukiman</li>
-        <li>Keluar dari jalur yang diizinkan</li>
+        <li>Masuk ke sawah, kebun, dan lahan pertanian yang ada tanamannya</li>
+        <li>Main saat musim hujan atau saat tanah masih basah</li>
+        <li>Merusak pematang, teras lahan, atau tanaman warga</li>
+        <li>Ngebut dan geber di jalan permukiman</li>
       </ul>
     </details>
 
     <details open><summary>Keselamatan</summary>
       <ul>
-        <li>Pakai helm dan pelindung badan.</li>
-        <li>Hindari jalur setelah hujan deras. Tanah bisa labil dan licin. <a href="../gabung/">Info cuaca</a></li>
-        <li>Pelan di titik rawan (tanda oranye).</li>
-        <li>Jangan riding sendirian.</li>
+        <li>Pakai helm, sepatu boot, dan pelindung badan.</li>
+        <li>Jangan main sendirian. Saat ada yang naik, yang lain menunggu di bawah dan menjauh dari jalur.</li>
+        <li>Batu yang terbuka di tanjakan licin kalau basah. Jangan naik setelah hujan.</li>
+        <li>Cek cuaca sebelum berangkat. <a href="../gabung/">Info cuaca Pringombo</a></li>
+        <li>Pelan saat lewat permukiman. Hati-hati anak-anak, ternak, dan warga.</li>
       </ul>
     </details>
 
-    <details open><summary>Aturan yang disepakati</summary>
-      <ul data-cfg-list="motor.aturanLokal"></ul>
-      <p><b>Lapor kerusakan:</b> <span data-cfg="motor.laporKerusakan"></span></p>
+    <details><summary>Lapor kerusakan</summary>
+      <p data-cfg="motor.laporKerusakan"></p>
     </details>
   </section>
 

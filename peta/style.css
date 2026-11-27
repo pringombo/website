@@ -63,6 +63,9 @@ footer p{margin:4px 0}
 .mk.titik{background:var(--hutan);width:22px;height:22px;font-size:11px}
 .mk.papan{background:var(--daun);width:24px;height:24px;border-radius:4px;font-size:10px}
 .mk.mulai{background:var(--merah);width:26px;height:26px;font-size:12px}
+.mk.main{background:#1f6fd1;width:24px;height:24px;font-size:12px}
+.panah{width:0;height:0;margin:2px auto 0;border-left:8px solid transparent;border-right:8px solid transparent;border-bottom:14px solid #1f6fd1;filter:drop-shadow(0 0 1px #fff)}
+.legend .mkl{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;margin-right:6px;border-radius:50%;background:#1f6fd1;color:#fff;font-size:10px;font-weight:700;vertical-align:middle}
 .leaflet-popup-content{font:.92rem/1.45 var(--sans)}
 .leaflet-container a{color:var(--hujan)}
 

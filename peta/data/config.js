@@ -8,7 +8,7 @@ window.PETA_CONFIG = {
   // Status peta: "draf" = belum disepakati warga (muncul spanduk peringatan)
   //              "disepakati" = sudah disepakati (spanduk hilang)
   status: "disepakati",
-  tanggalDiperbarui: "26 November 2026",
+  tanggalDiperbarui: "27 November 2026",
 
   // Titik tengah peta [lintang, bujur]. Isi dari share location di Pringombo.
   // Selama masih null, peta menampilkan seluruh data atau wilayah Gunungkidul.
@@ -25,7 +25,7 @@ window.PETA_CONFIG = {
   ],
 
   // Tampilkan tab Motor Trail? (true / false)
-  tampilMotor: false,
+  tampilMotor: true,
 
   // ---------------- JALUR JALAN KAKI (tracking) ----------------
   jalan: {
@@ -43,10 +43,12 @@ window.PETA_CONFIG = {
 
   // ---------------- JALUR MOTOR TRAIL ----------------
   motor: {
+    komunitas: "TrialHore Indonesia",
     aturanLokal: [
-      "[ATURAN YANG DISEPAKATI, contoh: hari dan jam boleh lewat]",
-      "[BATAS KECEPATAN DI DEKAT PERMUKIMAN]",
+      "Jalur di Pringombo hanya dipakai saat musim kemarau. Saat musim hujan jalur tidak bisa dilewati.",
+      "Hindari lahan produktif: sawah dan lahan pertanian yang sedang ditanami. Cari jalur yang aman.",
+      "Jangan sampai merugikan warga.",
     ],
-    laporKerusakan: "[CARA LAPOR KERUSAKAN JALAN/KEBUN, contoh: WA Pak Dukuh]",
+    laporKerusakan: "[CARA LAPOR KERUSAKAN JALAN/LAHAN, contoh: WA Pak Dukuh]",
   },
 };

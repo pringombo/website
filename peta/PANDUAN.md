@@ -22,16 +22,21 @@ Tulisan yang diawali `[` berarti belum diisi dan tampil berwarna kuning.
 
 | Nama kolom | Isi | Contoh |
 |---|---|---|
-| `jenis` | `jalur`, `larangan`, `rawan`, `titik`, `papan`, `mulai` | `rawan` |
+| `jenis` | `jalur`, `larangan`, `rawan`, `titik`, `papan`, `mulai`, `tanjakan` (garis motor), `main` (titik mulai tanjakan) | `rawan` |
 | `nama` | Nama singkat | `Tikungan dekat kebun` |
 | `catatan` | Keterangan | `Licin saat hujan` |
 | `alasan` | Untuk zona larangan | `Kebun kopi` / `Rawan longsor` / `Permukiman` |
 | `status` | `draf` atau `disepakati` | `disepakati` |
-| `no` | Nomor percabangan (opsional) | `3` |
+| `no` | Nomor percabangan / nomor tanjakan (opsional) | `3` |
 
 5. Menu **Save → GeoJSON**, lalu unggah ke `peta/data/` di GitHub dengan nama file yang **sama persis** (Add file → Upload files).
 
 Garis/zona `draf` tampil putus-putus. Yang `disepakati` tampil utuh.
+
+## Motor trail
+- Data di `peta/data/motor.geojson`: titik `main` (tempat main hill climb) dengan nomor `no`. Kalau nanti ada rekaman jalur, bisa ditambah garis `tanjakan` (digambar dari bawah ke atas, panah otomatis).
+- Aturan dan nama komunitas ada di `config.js` bagian `motor`.
+- Tab motor bisa disembunyikan dengan `tampilMotor: false`.
 
 ## 3. Gambar peta untuk tanpa sinyal (opsional)
 Simpan screenshot peta sebagai `peta/img/peta-jalan.jpg` dan `peta/img/peta-motor.jpg`. Tombol "Unduh gambar peta" akan muncul otomatis.

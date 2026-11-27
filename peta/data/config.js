@@ -44,6 +44,8 @@ window.PETA_CONFIG = {
   // ---------------- JALUR MOTOR TRAIL ----------------
   motor: {
     komunitas: "TrialHore Indonesia",
+    // Kontak komunitas (sudah diizinkan yang bersangkutan, 27 Nov 2026)
+    kontakKomunitas: { nama: "Mas Budi", peran: "Ketua TrialHore Indonesia", nomor: "0813-9357-9637" },
     aturanLokal: [
       "Jalur di Pringombo hanya dipakai saat musim kemarau. Saat musim hujan jalur tidak bisa dilewati.",
       "Hindari lahan produktif: sawah dan lahan pertanian yang sedang ditanami. Cari jalur yang aman.",

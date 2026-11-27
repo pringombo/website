@@ -21,6 +21,18 @@
       var li = document.createElement("li"); isiTeks(li, t); ul.appendChild(li);
     });
   });
+  // Kontak komunitas trail (tab motor)
+  var kk = (C.motor || {}).kontakKomunitas;
+  if (kk && kk.nomor) {
+    var digit = String(kk.nomor).replace(/[^0-9]/g, "");
+    var intl = digit.charAt(0) === "0" ? "62" + digit.slice(1) : digit;
+    document.getElementById("kkNama").textContent = kk.nama || "";
+    document.getElementById("kkPeran").textContent = kk.peran || "";
+    document.getElementById("kkWa").href = "https://wa.me/" + intl;
+    document.getElementById("kkTel").href = "tel:+" + intl;
+    document.getElementById("kontakKomunitas").hidden = false;
+  }
+
   var kontakUl = document.getElementById("kontak");
   (C.kontak || []).forEach(function (k) {
     var li = document.createElement("li");
